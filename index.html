@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счётчик оценок</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="container">
+                <div class="header__content">
+                    <div class="header__title">Калькулятор оценок</div>
+                    <div class="header__desc">Здесь вы можете посчитать вашу среднюю оценку</div>
+                </div>
+            </div>
+        </header>
+        <div class="post-header"></div>
+        <div class="add">
+            <div class="container">
+                <div class="add__content">
+                    <div class="add__title">Добавить оценку</div>
+                    <div class="add__block">
+                        <div class="add__rate">
+                            <div class="add__rate-title">Оценка</div>
+                            <div class="add__rate-block">
+                                <button class="add__rate-btn btn selected" id="rateBtn5">5<sub>x</sub></button>
+                                <button class="add__rate-btn btn" id="rateBtn4">4<sub>x</sub></button>
+                                <button class="add__rate-btn btn" id="rateBtn3">3<sub>x</sub></button>
+                                <button class="add__rate-btn btn" id="rateBtn2">2<sub>x</sub></button>
+                            </div>
+                            <!-- <div class="add__error"></div> -->
+                        </div>
+                        <div class="add__weight">
+                            <div class="add__weight-preblock">
+                                <input type="checkbox" class="add__weight-switch" checked>
+                                <div>
+                                    <div class="add__weight-title">Вес</div>
+                                </div>
+                            </div>
+                            <div class="add_weight-block"  id="weightBlock">
+                                <button class="add__weight-btn btn selected" id="weightBtn1">X<sub>1</sub></button>
+                                <button class="add__weight-btn btn" id="weightBtn2">X<sub>2</sub></button>
+                                <button class="add__weight-btn btn" id="weightBtn3">X<sub>3</sub></button>
+                            </div>
+                            <!-- <div class="add__error"></div> -->
+                        </div>
+                        <div class="add__count">
+                            <div class="add__count-title">Количество</div>
+                            <input type="range" class="add__count-input" value="1" min="1" max="15" id="range">
+                            <div class="add__range-value" id="rangeValue">1</div>
+                            <!-- <div class="add__error"></div> -->
+                        </div>
+                    </div>
+                    <button class="add__btn btn" id="addBtn">Добавить</button>
+                </div>
+            </div>
+        </div>
+        <div class="rates">
+            <div class="container">
+                <div class="rates__content">
+                    <div class="rates__title-group">
+                        <div class="rates__placeholder"></div>
+                        <div class="rates__title">Оценки</div>
+                        <div class="rates__arrow"><div class="arrow" id="arrow"></div></div>
+                    </div>
+                    <div class="rates__preblock" id="ratesList"></div>
+                </div>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="container">
+                <div class="stats__content">
+                    <div class="stats__title">Статистика</div>
+                    <div class="stats__main">Всего оценок: <span>0</span> (<span>0</span><sub>1</sub>)</div>
+                    <div class="stats__main stats__mid">Средний балл: <span>0</span></div>
+                    <div class="stats__block">
+                        <div class="stats__num-block">
+                            <div class="stats__main-rate">5: <span id="valueMain5">0</span> (<span id="valueMain51">0</span><sub>1</sub>):</div>
+                            <ul class="stats__list">
+                                <li class="stats__item">5<sub>1</sub>: <span id="value51">0</span></li>
+                                <li class="stats__item">5<sub>2</sub>: <span id="value52">0</span></li>
+                                <li class="stats__item">5<sub>3</sub>: <span id="value53">0</span></li>
+                            </ul>
+                        </div>
+                        <div class="stats__num-block">
+                            <div class="stats__main-rate">4: <span id="valueMain4">0</span> (<span id="valueMain41">0</span><sub>1</sub>):</div>
+                            <ul class="stats__list">
+                                <li class="stats__item">4<sub>1</sub>: <span id="value41">0</span></li>
+                                <li class="stats__item">4<sub>2</sub>: <span id="value42">0</span></li>
+                                <li class="stats__item">4<sub>3</sub>: <span id="value43">0</span></li>
+                            </ul>
+                        </div>
+                        <div class="stats__num-block">
+                            <div class="stats__main-rate">3: <span id="valueMain3">0</span> (<span id="valueMain31">0</span><sub>1</sub>):</div>
+                            <ul class="stats__list">
+                                <li class="stats__item">3<sub>1</sub>: <span id="value31">0</span></li>
+                                <li class="stats__item">3<sub>2</sub>: <span id="value32">0</span></li>
+                                <li class="stats__item">3<sub>3</sub>: <span id="value33">0</span></li>
+                            </ul>
+                        </div>
+                        <div class="stats__num-block">
+                            <div class="stats__main-rate">2: <span id="valueMain2">0</span> (<span id="valueMain21">0</span><sub>1</sub>):</div>
+                            <ul class="stats__list">
+                                <li class="stats__item">2<sub>1</sub>: <span id="value21">0</span></li>
+                                <li class="stats__item">2<sub>2</sub>: <span id="value22">0</span></li>
+                                <li class="stats__item">2<sub>3</sub>: <span id="value23">0</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button class="stats__reset btn" id="resetBtn">Очистить всё</button>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer__content">
+                    <div class="footer__up">
+                        <div class="footer__desc">
+                            <p class="footer__p">
+                                Это сайт-калькулятор для подсчёта оценок. Здесь вы сможете удобно просматривать введённые оценки, смотреть как изменяется ваш средний балл, следить за количеством ваших оценок и ещё много чего.
+                            </p>
+                        </div>
+                        <div class="footer__guide">
+                            <p class="footer__p">
+                                Нажмите на оценку, чтобы включить/выключить её. Выключенные оценки помечаются чёрным и не засчитываются в статистику. Удерживайте оценку, чтобы удалить её. 
+                            </p>
+                            <p class="footer__p">
+                                По умолчанию вес оценок включён, что соответствует норме русских школ, но вы всегда можете отключить его, просто нажав на флажок рядом с ним.
+                            </p>
+                        </div>
+                        <div class="footer__settings">
+                            <div class="footer__title">Настройки и сброс</div>
+                            <input type="number" class="footer__input" id="footerInput" placeholder="-1" min="-1">
+                            <button class="footer__input-btn" id="footerBtn">Применить</button>
+                            <p class="footer__p1">Введите через сколько часов выполнить сброс автоматически. По умолчанию -1, что означает, что сброс производиться не будет. Введите 0, чтобы удалять все данные сайта сразу после его закрытия/перезагрузки. Для пользователей браузера Safari значение всегда не больше 168 (7 дней), даже при установленном значении -1</p>
+                        </div>
+                    </div>
+                    <div class="footer__down">
+                        <p class="footer__author">
+                            Сайт был сделан полностью Fetyvest'ом. При нахожденнии багов пишите мне в <a href="tg://resolve?domain=fetyvest">телеграм</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br> -->
+</body>
+</html>
