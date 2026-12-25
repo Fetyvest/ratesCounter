@@ -44,6 +44,24 @@ const resetBtn = document.querySelector('#resetBtn')
 let subList = document.querySelectorAll('sub')
 const footerInput = document.getElementById('footerInput');
 const footerBtn = document.getElementById('footerBtn');
+const fpMain = document.getElementById('fp-main');
+const fpFooter = document.getElementById('fp-footer');
+const fpFI = document.querySelectorAll('.fp-fast-inp');
+const fpDM = document.querySelectorAll('.fp-dark-mode');
+const FIBtn51 = document.getElementById('FIBtn51');
+const FIBtn41 = document.getElementById('FIBtn41');
+const FIBtn31 = document.getElementById('FIBtn31');
+const FIBtn21 = document.getElementById('FIBtn21');
+const FIBtn52 = document.getElementById('FIBtn52');
+const FIBtn42 = document.getElementById('FIBtn42');
+const FIBtn32 = document.getElementById('FIBtn32');
+const FIBtn22 = document.getElementById('FIBtn22');
+const FIBtn53 = document.getElementById('FIBtn53');
+const FIBtn43 = document.getElementById('FIBtn43');
+const FIBtn33 = document.getElementById('FIBtn33');
+const FIBtn23 = document.getElementById('FIBtn23');
+const addCont = document.getElementById('addCont');
+const addFI = document.getElementById('add-FI');
 // #endregion
 
 // #region lets
@@ -95,6 +113,97 @@ let lastAction = Date.now()
 let isSave = 1
 let isNullHint = 0
 let fullReset
+
+let isHideFP = false
+let isFastMode = false
+let isDarkMode = false
+
+const darkTheme = {
+    '--bg-page': 'rgb(22, 22, 22)',
+    '--text-main': 'rgb(240, 240, 240)',
+
+    '--header-bg': 'rgb(12, 12, 12)',
+    '--header-text': 'rgb(245, 245, 245)',
+
+    '--btn-bg': 'rgb(48, 48, 48)',
+    '--btn-text': 'rgb(240, 240, 240)',
+    '--btn-border': 'rgb(85, 85, 85)',
+    '--btn-active-bg': 'rgb(72, 72, 72)',
+
+    '--accent-color': 'rgb(165, 165, 165)',
+    '--text-muted': 'rgb(160, 160, 160)',
+
+    '--range-track-bg': 'rgb(52, 52, 52)',
+    '--range-thumb-bg': 'rgb(185, 185, 185)',
+
+    '--selected-border': 'rgb(255, 95, 95)',
+    '--delete-shadow': 'rgb(255, 95, 95)',
+
+    '--arrow-bg': 'transparent',
+    '--arrow-border': 'rgb(240, 240, 240)',
+
+    '--rate-block-bg': 'rgb(75, 75, 75)',
+    '--rate-block-text': 'rgb(250, 250, 250)',
+    '--rate-block-border': 'rgb(145, 145, 145)',
+
+    '--disabled-bg': 'rgb(24, 24, 24)',
+    '--disabled-text': 'rgb(90, 90, 90)',
+    '--disabled-border': 'rgb(48, 48, 48)',
+
+    '--footer-bg': 'rgb(12, 12, 12)',
+    '--footer-text': 'rgb(160, 160, 160)',
+    '--footer-border': 'rgb(55, 55, 55)',
+    '--footer-input-bg': 'rgb(38, 38, 38)',
+    '--footer-input-text': 'rgb(240, 240, 240)',
+    '--footer-input-border': 'rgb(80, 80, 80)',
+    '--footer-placeholder': 'rgb(125, 125, 125)',
+    '--footer-btn-bg': 'rgb(48, 48, 48)',
+    '--footer-btn-text': 'rgb(230, 230, 230)',
+    '--footer-btn-border': 'rgb(80, 80, 80)'
+}
+const lightTheme = {
+    '--bg-page': 'white',
+    '--text-main': 'black',
+
+    '--header-bg': 'black',
+    '--header-text': 'white',
+
+    '--btn-bg': 'rgb(230, 230, 230)',
+    '--btn-text': 'black',
+    '--btn-border': 'lightgray',
+    '--btn-active-bg': 'lightgray',
+
+    '--accent-color': 'gray',
+    '--text-muted': 'gray',
+
+    '--range-track-bg': 'rgb(230, 230, 230)',
+    '--range-thumb-bg': 'gray',
+
+    '--selected-border': 'red',
+    '--delete-shadow': 'red',
+
+    '--arrow-bg': 'white',
+    '--arrow-border': 'black',
+
+    '--rate-block-bg': 'rgb(225, 225, 225)',
+    '--rate-block-text': 'black',
+    '--rate-block-border': 'rgb(120, 120, 120)',
+
+    '--disabled-bg': 'rgb(247, 247, 247)',
+    '--disabled-text': 'rgb(175, 175, 175)',
+    '--disabled-border': 'rgb(215, 215, 215)',
+
+    '--footer-bg': 'black',
+    '--footer-text': 'gray',
+    '--footer-border': 'gray',
+    '--footer-input-bg': 'rgb(90, 90, 90)',
+    '--footer-input-text': 'white',
+    '--footer-input-border': 'gray',
+    '--footer-placeholder': 'gray',
+    '--footer-btn-bg': 'rgb(90, 90, 90)',
+    '--footer-btn-text': 'lightgray',
+    '--footer-btn-border': 'gray'
+}
 // #endregion
 
 // #region functions
@@ -112,6 +221,9 @@ function saveProgress() {
     localStorage.resetTimer = resetTimer
     localStorage.lastAction = lastAction
     localStorage.isSave = isSave
+    localStorage.isHideFP = isHideFP
+    localStorage.isFastMode = isFastMode
+    localStorage.isDarkMode = isDarkMode
 
     // timerAction()
 }
@@ -131,12 +243,19 @@ function loadProgress() {
         resetTimer = localStorage.resetTimer ? +localStorage.resetTimer : -1
         lastAction = localStorage.lastAction ? +localStorage.lastAction : Date.now()
         isSave = localStorage.isSave ? +localStorage.isSave : 1
+        isHideFP = JSON.parse(localStorage.getItem('isHideFP')) ?? isHideFP
+        isFastMode = JSON.parse(localStorage.getItem('isFastMode')) ?? isFastMode
+        isDarkMode = JSON.parse(localStorage.getItem('isDarkMode')) ?? isDarkMode
+
 
         if(Rates.length > 0 ){
             for(i = 0; i < Rates.length; i++){
                 let newRate = document.createElement('div')
                 newRate.classList.add('rates__block')
                 newRate.innerHTML = `<div class="rates__rate">${Rates[i].rate}</div><sub class="rates__weight">${Rates[i].weight}</sub>`
+                if(!Rates[i].status){
+                    newRate.classList.add('disabled')
+                }
                 ratesList.append(newRate)
             }
         }
@@ -148,6 +267,28 @@ function loadProgress() {
     else{
         updatePage()
     }
+}
+
+function hideFP(value){
+    if(value == true){
+        fpMain.style.display = 'none'
+        fpFooter.style.display = 'block'
+        isHideFP = true
+    }
+    else{
+        fpMain.style.display = 'block'
+        fpFooter.style.display = 'none'
+        isHideFP = false
+    }
+    saveProgress()
+}
+
+function applyTheme(theme) {
+    const root = document.documentElement;
+    for (const [variable, value] of Object.entries(theme)) {
+        root.style.setProperty(variable, value);
+    }
+    saveProgress()
 }
 
 function statsEdit() {
@@ -287,9 +428,10 @@ function updatePage() {
     rangeValue.textContent = rangeCount
 
     if(Rates.length == 0 && isNullHint == 0){
+        ratesList.textContent = ''
         let nullRate = document.createElement('div')
         nullRate.classList.add('nullRate')
-        nullRate.innerHTML = 'Здесь пока ничего нет<br> Добавьте оценки выше'
+        nullRate.innerHTML = 'Здесь пока ничего нет<br>Добавьте оценки выше'
         nullRate.style.textAlign = 'center'
         ratesList.append(nullRate)
         isNullHint = 1
@@ -358,9 +500,92 @@ function updatePage() {
     value22.textContent = miniStats.rates2.s2
     value23.textContent = miniStats.rates2.s3
 
+    if(isFastMode){
+        addCont.style.display = 'none'
+        addFI.style.display = 'flex'
+
+        for(el of fpFI){
+            el.checked = true
+        }
+    }
+    else{
+        addCont.style.display = 'flex'
+        addFI.style.display = 'none'
+
+        for(el of fpFI){
+            el.checked = false
+        }
+    }
+
+    if(isDarkMode){
+        for(el of fpDM){
+            el.checked = true
+        }
+    }
+    else{
+        for(el of fpDM){
+            el.checked = false
+        }
+    }
+
     footerInput.setAttribute('placeholder', resetTimer)
+    applyTheme(isDarkMode ? darkTheme : lightTheme)
+    hideFP(isHideFP)
     saveProgress()
     timerAction()
+}
+
+function fullResetFunc() {
+    if(confirm('Сбросить абсолютно все данные?')){
+        localStorage.clear()
+        Rates = []
+        miniStats = {
+            rates5: {
+                main: 0,
+                main1: 0,
+                s1: 0,
+                s2: 0,
+                s3: 0,
+            },
+            rates4: {
+                main: 0,
+                main1: 0,
+                s1: 0,
+                s2: 0,
+                s3: 0,
+            },
+            rates3: {
+                main: 0,
+                main1: 0,
+                s1: 0,
+                s2: 0,
+                s3: 0,
+            },
+            rates2: {
+                main: 0,
+                main1: 0,
+                s1: 0,
+                s2: 0,
+                s3: 0,
+            },
+        }
+        rateCount = 5
+        weightCount = 1
+        rangeCount = 1
+        isWeightToggle = 1
+        allRates = 0
+        allRates1 = 0
+        midRate = '0.00'
+        isCollapsed = 0
+        resetTimer = -1
+        lastAction = Date.now()
+        isSave = 1
+        isHideFP = false
+        isDarkMode = false
+        isFastMode = false
+        // console.log(isFastMode)
+        updatePage()
+    }
 }
 
 function resetProgress() {
@@ -411,6 +636,7 @@ function resetProgress() {
         },
     }
     isCollapsed = 0
+    isNullHint = 0
     toggleCollapsed(0)
     statsEdit()
     updatePage()
@@ -421,21 +647,23 @@ function toggleCollapsed(flag) {
         flag = !isCollapsed
     }
     if(flag){
-        for(el of ratesList.children){
-            el.style.display = 'none'
-        }
+        // for(el of ratesList.children){
+        //     el.style.display = 'none'
+        // }
         arrow.classList.add('collapsed')
-        ratesList.style.height = '5px'
-        ratesList.style.backgroundColor = 'black'
+        ratesList.classList.add('collapsed')
+        // ratesList.style.height = '5px'
+        // ratesList.style.backgroundColor = 'black'
         isCollapsed = 1
     }
     else{
-        for(el of ratesList.children){
-            el.style.display = 'flex'
-        }
+        // for(el of ratesList.children){
+        //     el.style.display = 'flex'
+        // }
         arrow.classList.remove('collapsed')
-        ratesList.style.height = 'auto'
-        ratesList.style.backgroundColor = 'transparent'
+        ratesList.classList.remove('collapsed')
+        // ratesList.style.height = 'auto'
+        // ratesList.style.backgroundColor = 'transparent'
         isCollapsed = 0
     }
     saveProgress()
@@ -488,6 +716,70 @@ function timerAction(act) {
 // #endregion
 
 // #region eventListners
+
+for(el of fpFI){
+    el.addEventListener('click', () => {
+        if(!isFastMode){
+            isFastMode = true
+            addCont.style.display = 'none'
+            addFI.style.display = 'flex'
+
+            for(el of fpFI){
+                el.checked = true
+            }
+
+            if(isWeightToggle){
+                for(el of document.querySelectorAll('.addFI__table tr')){
+                    if(!el.classList.contains('first')){
+                        el.classList.remove('hide')
+                    }
+                }
+            }
+            else{
+                for(el of document.querySelectorAll('.addFI__table tr')){
+                    if(!el.classList.contains('first')){
+                        el.classList.add('hide')
+                    }
+                }
+            }
+        }
+        else{
+            isFastMode = false
+            addCont.style.display = 'flex'
+            addFI.style.display = 'none'
+
+            for(el of fpFI){
+                el.checked = false
+            }
+        }
+        saveProgress()
+    })
+}
+
+for(el of fpDM){
+    el.addEventListener('click', () => {
+        if(!isDarkMode){
+            isDarkMode = true
+
+            for(el of fpDM){
+                el.checked = true
+            }
+
+            applyTheme(darkTheme)
+        }
+        else{
+            isDarkMode = false
+
+            for(el of fpDM){
+                el.checked = false
+            }
+            
+            applyTheme(lightTheme)
+        }
+        saveProgress()
+    })
+}
+
 // #region add
 rateBtn5.addEventListener('click', () => {
     rateBtn5.classList.add('selected')
@@ -577,6 +869,42 @@ addBtn.addEventListener('click', () => {
     toggleCollapsed(isCollapsed)
     saveProgress()
 })
+// #endregion
+
+// #region FIadd
+
+for(let i = 2; i <= 5; i++){
+    for(let ii = 1; ii <= 3; ii++){
+        eval(`
+            FIBtn${i}${ii}.addEventListener('click', () => {
+                thisRate = {
+                    rate: ${i},
+                    weight: ${ii},
+                    status: true,
+                }
+
+                Rates.push({...thisRate})
+                
+                let newRate = document.createElement('div')
+                newRate.classList.add('rates__block')
+                newRate.innerHTML = \`<div class="rates__rate">${i}</div><sub class="rates__weight">${ii}</sub>\`
+                ratesList.append(newRate)
+
+                if(!isWeightToggle){
+                    subList = document.querySelectorAll('sub')
+                    for(el of subList){
+                        el.style.display = 'none'
+                    }
+                }
+                statsEdit()
+                updatePage()
+                toggleCollapsed(isCollapsed)
+                saveProgress()
+            })
+        `)
+    }   
+}
+
 // #endregion
 
 weightCheck.addEventListener('change', () => {
@@ -735,52 +1063,7 @@ footerInput.addEventListener('keyup', (event) => {
 // #region fullReset
 footerBtn.addEventListener('mousedown', () => {
     fullReset = setTimeout(() => {
-        if(confirm('Сбросить абсолютно все данные?')){
-            localStorage.clear()
-            Rates = []
-            miniStats = {
-                rates5: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-                rates4: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-                rates3: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-                rates2: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-            }
-            rateCount = 5
-            weightCount = 1
-            rangeCount = 1
-            isWeightToggle = 1
-            allRates = 0
-            allRates1 = 0
-            midRate = '0.00'
-            isCollapsed = 0
-            resetTimer = -1
-            lastAction = Date.now()
-            isSave = 1
-            updatePage()
-        }
+        fullResetFunc()
     }, 3000)
 })
 footerBtn.addEventListener('mouseup', () => {
@@ -791,52 +1074,7 @@ footerBtn.addEventListener('mouseleave', () => {
 })
 footerBtn.addEventListener('touchstart', () => {
     fullReset = setTimeout(() => {
-        if(confirm('Сбросить абсолютно все данные?')){
-            localStorage.clear()
-            Rates = []
-            miniStats = {
-                rates5: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-                rates4: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-                rates3: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-                rates2: {
-                    main: 0,
-                    main1: 0,
-                    s1: 0,
-                    s2: 0,
-                    s3: 0,
-                },
-            }
-            rateCount = 5
-            weightCount = 1
-            rangeCount = 1
-            isWeightToggle = 1
-            allRates = 0
-            allRates1 = 0
-            midRate = '0.00'
-            isCollapsed = 0
-            resetTimer = -1
-            lastAction = Date.now()
-            isSave = 1
-            updatePage()
-        }
+        fullResetFunc()
     }, 3000)
 })
 footerBtn.addEventListener('touchend', () => {
@@ -846,4 +1084,36 @@ footerBtn.addEventListener('touchend', () => {
 
 // #endregion
 
+// #region postCode
 loadProgress()
+hideFP(isHideFP)
+for(el of fpFI){
+    if(isFastMode){
+        el.checked = true
+        addCont.style.display = 'none'
+        addFI.style.display = 'flex'
+        if(isWeightToggle){
+            for(el of document.querySelectorAll('.addFI__table tr')){
+                if(!el.classList.contains('first')){
+                    el.classList.remove('hide')
+                }
+            }
+        }
+        else{
+            for(el of document.querySelectorAll('.addFI__table tr')){
+                if(!el.classList.contains('first')){
+                    el.classList.add('hide')
+                }
+            }
+        }
+    }
+}
+if(isDarkMode){
+    applyTheme(darkTheme)
+}
+for(el of fpDM){
+    if(isDarkMode){
+        el.checked = true
+    }
+}
+// #endregion
