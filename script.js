@@ -433,6 +433,7 @@ function updatePage() {
         nullRate.classList.add('nullRate')
         nullRate.innerHTML = 'Здесь пока ничего нет<br>Добавьте оценки выше'
         nullRate.style.textAlign = 'center'
+        nullRate.style.userSelect = 'none'
         ratesList.append(nullRate)
         isNullHint = 1
     }
